@@ -1,86 +1,100 @@
-# Student Performance Prediction Using Machine Learning
+# 🎓 GradeScope — Student Performance Prediction
 
-An end-to-end machine learning project and interactive four-page Streamlit web application that predicts a student's final mathematics grade (**G3**, scored **0–20**) using the UCI Student Performance dataset (`student-mat.csv`).
+**Predict • Analyze • Improve**
 
-- **Live Web App:** https://student-performance-prediction-neha.streamlit.app
-- **GitHub Repository:** https://github.com/NehaLokhande874/student-performance-prediction
+This is a machine learning project and a four-page Streamlit web app that predicts a student's final math grade (**G3**, out of `20`) using the UCI Student Performance dataset (`student-mat.csv`).
 
----
-
-## Project Overview
-Educational institutions often identify struggling students only after final exams are over. This project uses supervised regression models trained on student demographic, study habit, attendance, and prior exam attributes (`G1`, `G2`) to estimate final mathematics performance (`G3`) early and present insights through an interactive web dashboard.
+* **Live App:** https://student-performance-prediction-neha.streamlit.app
+* **GitHub Repo:** https://github.com/NehaLokhande874/student-performance-prediction
 
 ---
 
-## End-to-End Development Workflow (Task Breakdown)
+## 📌 About the Project
 
-### Phase 1: Project Setup & Data Exploration
-- **Workspace Organization:** Structured the repository into dedicated directories (`dataset/`, `notebooks/`, `models/`, and `visualizations/`) alongside the root application files.
-- **Data Loading & Inspection:** Loaded the UCI Mathematics dataset (`dataset/student-mat.csv`, **395** student records and **33** original attributes; `student-por.csv` retained for reference) and checked data types, summary statistics, and missing values.
-- **Exploratory Data Analysis (EDA):** Analyzed target grade distribution (`G3`), numeric feature correlations, and the linear relationship between intermediate grades (`G1`, `G2`) and final scores, exporting static visualizations to `visualizations/`.
-
-### Phase 2: Feature Engineering & Preprocessing
-- **Feature Selection:** Narrowed the 33 original attributes down to **14 key predictors**: `school`, `sex`, `age`, `address`, `famsize`, `Medu`, `Fedu`, `studytime`, `failures`, `schoolsup`, `famsup`, `absences`, `G1`, and `G2`, with `G3` as the target variable.
-- **Categorical Encoding:** Converted categorical features into numerical indicator columns using one-hot encoding (`pd.get_dummies`).
-- **Train-Test Split:** Partitioned the preprocessed dataset using an **80/20** split for model training and unbiased evaluation.
-
-### Phase 3: Model Training, Evaluation & Serialization
-- **Multi-Model Benchmarking:** Trained four supervised regression algorithms on the training set:
-  1. **Linear Regression**
-  2. **Decision Tree Regressor**
-  3. **Random Forest Regressor**
-  4. **Support Vector Regressor (SVR)**
-- **Performance Evaluation:** Compared models across **MAE**, **MSE**, **RMSE**, and **$R^2$** on the test set to select the best-performing regressor.
-- **Model Export:** Serialized the selected model together with the encoded feature column list into `models/student_grade_model.joblib` using `Joblib` so inference inputs align cleanly during deployment.
-
-### Phase 4: Streamlit Web Application Development
-- **Multi-Page Architecture (`app.py`):** Built a four-page Streamlit interface with sidebar navigation and `st.session_state` persistence:
-  1. **Home Page:** Displays project scope, key metrics (`395 Students`, `14 Features`, `0 – 20 (G3)`), usage instructions, and an estimate disclaimer.
-  2. **Student Details:** Two-column interactive form capturing all 14 student attributes and saving updates to session state.
-  3. **Prediction Page:** Displays the active student profile, aligns inputs to the saved one-hot encoded schema, and generates the predicted final grade (`G3`).
-  4. **Analytics Dashboard:** Renders saved EDA plots (`g3_distribution.png`, `numeric_correlation.png`, `g2_vs_g3.png`) and an interactive dataset preview.
-
-### Phase 5: Testing, Version Control & Cloud Deployment
-- **Local Testing:** Verified all four pages, session state transitions, model predictions, and asset paths locally (`streamlit run app.py`).
-- **Dependency & Repository Management:** Created `requirements.txt` and pushed the project cleanly to GitHub (`NehaLokhande874/student-performance-prediction`).
-- **Cloud Hosting:** Connected the GitHub repository (`main` branch, `app.py`) to **Streamlit Community Cloud** and verified the live app across desktop and mobile browsers.
+Schools often find out a student is struggling only after final exams end. This app uses machine learning models trained on student details, study habits, attendance, and earlier marks (`G1`, `G2`) to predict the final grade (`G3`) early and show clear charts.
 
 ---
 
-## Dataset & Feature Reference
-- **Dataset:** UCI Mathematics Student Performance Dataset (`dataset/student-mat.csv`, 395 records)
-- **Target Variable:** `G3` — Final grade (`0` to `20`)
-- **Input Features (14):**
-  - **Demographic & Family:** `school`, `sex`, `age`, `address`, `famsize`, `Medu`, `Fedu`
-  - **Academic & Support:** `studytime`, `failures`, `schoolsup`, `famsup`, `absences`
-  - **Prior Period Grades:** `G1` (first period, `0–20`), `G2` (second period, `0–20`)
+## 🛠️ How the Project Was Built
 
-> **Disclaimer:** Predictions are statistical estimates generated from historical data and should not be used alone for high-stakes academic decisions.
+### 1. Project Setup & Data Check
+* Organized files into folders: `dataset/`, `notebooks/`, `models/`, and `visualizations/`.
+* Loaded `dataset/student-mat.csv` (`395` students and `33` columns; `student-por.csv` kept for reference) and checked data types, basic stats, and missing values.
+* Explored grade patterns (`G3`), correlations, and how `G1` and `G2` relate to `G3`, saving charts in `visualizations/`.
+
+### 2. Preparing the Data
+* Selected `14` input columns (`school`, `sex`, `age`, `address`, `famsize`, `Medu`, `Fedu`, `studytime`, `failures`, `schoolsup`, `famsup`, `absences`, `G1`, `G2`) and `G3` as the target score.
+* Converted text/category columns into numbers using one-hot encoding (`pd.get_dummies`).
+* Split the data into `80%` for training and `20%` for testing.
+
+### 3. Training & Saving the Model
+* Trained and compared four regression models:
+  1. Linear Regression
+  2. Decision Tree Regressor
+  3. Random Forest Regressor
+  4. Support Vector Regressor (SVR)
+* Compared them using `MAE`, `MSE`, `RMSE`, and `R²` on the test data to pick the best model.
+* Saved the chosen model and feature column list in `models/student_grade_model.joblib` using Joblib.
+
+### 4. Building the Streamlit App (`app.py`)
+* Created the **GradeScope** app with four pages and `st.session_state`:
+  1. **Home Page:** Shows project info, key details, how to use the app, and a short note.
+  2. **Student Details:** Lets users enter key academic inputs and use quick presets while keeping all `14` model features ready in the background.
+  3. **Prediction Page:** Shows the selected inputs and predicts the final grade (`G3`), Pass/Fail status (`G3 ≥ 10 / 20`), and performance band.
+  4. **Analytics Dashboard:** Shows charts for grade progress (`G1 → G2 → Predicted G3`) and main academic factors.
+
+### 5. Testing, GitHub & Deployment
+* Tested the app locally with `streamlit run app.py`.
+* Added `requirements.txt` and pushed the code to GitHub (`NehaLokhande874/student-performance-prediction`).
+* Connected the GitHub repo (`main` branch, `app.py`) to Streamlit Community Cloud and checked the live app.
 
 ---
 
-## Tech Stack
-- **Language & Data Analysis:** Python, Pandas, NumPy
-- **Machine Learning & Serialization:** Scikit-learn, Joblib
-- **Data Visualization:** Matplotlib, Seaborn
-- **Frontend & Deployment:** Streamlit, Git/GitHub, Streamlit Community Cloud
+## 📊 Dataset & Inputs
+
+* **Dataset:** UCI Math Student Dataset (`dataset/student-mat.csv`, `395` rows; `dataset/student-por.csv`, `649` rows for reference)
+* **Target:** `G3` — Final grade (`0` to `20`; Pass mark is `10 / 20`)
+* **14 Input Features:**
+  * **Student & Family:** `school`, `sex`, `age`, `address`, `famsize`, `Medu`, `Fedu`
+  * **Study & Attendance:** `studytime`, `failures`, `schoolsup`, `famsup`, `absences`
+  * **Test Grades:** `G1` (Period 1, `0–20`), `G2` (Period 2, `0–20`)
 
 ---
 
-## Project Structure
+## 💻 Tools Used
+
+* **Python, Pandas, NumPy:** Data handling and analysis
+* **Scikit-learn, Joblib:** Model training, evaluation, and saving
+* **Matplotlib, Seaborn, Altair:** Charts and graphs
+* **Streamlit, Git/GitHub, Streamlit Community Cloud:** Web app and hosting
+
+---
+
+## 📁 Folder Structure
+
 ```text
 Student_Performance_Prediction/
-├── app.py                                      # 4-page Streamlit web application
-├── requirements.txt                            # Python dependencies for deployment
-├── README.md                                   # Project documentation & workflow
+├── app.py                                      # Streamlit app (GradeScope)
+├── requirements.txt                            # Required Python packages
+├── .gitignore                                  # Ignored cache and checkpoint files
+├── README.md                                   # Project guide
 ├── dataset/
-│   ├── student-mat.csv                         # Primary UCI Mathematics dataset (395 rows)
-│   └── student-por.csv                         # Reference UCI Portuguese dataset (649 rows)
+│   ├── student-mat.csv                         # Main math dataset (395 rows)
+│   └── student-por.csv                         # Portuguese dataset for reference (649 rows)
 ├── models/
-│   └── student_grade_model.joblib              # Trained model & encoded feature columns
+│   └── student_grade_model.joblib              # Saved model and feature columns
 ├── notebooks/
-│   └── Student_Performance_Analysis.ipynb      # EDA, preprocessing & model evaluation notebook
+│   └── Student_Performance_Analysis.ipynb      # Notebook for EDA, prep, and modeling
 └── visualizations/
-    ├── g2_vs_g3.png                            # Second-period vs. final grade scatter/trend plot
-    ├── g3_distribution.png                     # Target grade (G3) distribution plot
-    └── numeric_correlation.png                 # Feature correlation heatmap
+    ├── g2_vs_g3.png                            # G2 vs. G3 chart
+    ├── g3_distribution.png                     # G3 score distribution chart
+    └── numeric_correlation.png                   # Numeric correlation chart
+```
+
+---
+
+
+
+## ⚠️ Note
+
+Predictions are estimates based on past data and should not be the only factor used for important academic decisions.
